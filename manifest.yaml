@@ -1,0 +1,46 @@
+# manifest.yaml
+# Slack App Manifest for slack-yamada bot
+# 使い方: https://api.slack.com/apps → Create New App → From an app manifest → 貼り付け
+
+display_information:
+  name: yamada
+  description: Claude on Azure AI Foundry と GitHub Projects v2 を操作できる AI Bot
+  background_color: "#2c2d30"
+
+features:
+  bot_user:
+    display_name: yamada
+    always_online: true
+
+  slash_commands:
+    - command: /gh-draft
+      description: GitHub Projects v2 に draft issue を登録する
+      usage_hint: "[タイトル] [説明（任意）]"
+      should_escape: false
+
+    - command: /gh-summary
+      description: GitHub Projects v2 の現状をサマリして報告する
+      usage_hint: "[プロジェクト番号（任意）]"
+      should_escape: false
+
+oauth_config:
+  scopes:
+    bot:
+      - app_mentions:read      # @メンションの受信
+      - chat:write             # メッセージ送信
+      - channels:history       # パブリックチャンネルのスレッド読み取り
+      - groups:history         # プライベートチャンネルのスレッド読み取り
+      - im:history             # DM のスレッド読み取り（将来対応）
+      - reactions:write        # 処理中リアクション付与（:thinking_face: など）
+
+settings:
+  event_subscriptions:
+    bot_events:
+      - app_mention            # @yamada でメンションされたとき
+
+  interactivity:
+    is_enabled: false          # Phase 4 で Block Kit 使う場合は true に変更
+
+  org_deploy_enabled: false
+  socket_mode_enabled: true    # Socket Mode: ingress 不要
+  token_rotation_enabled: false
